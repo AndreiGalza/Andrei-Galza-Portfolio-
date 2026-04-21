@@ -1,0 +1,118 @@
+
+<head>
+    <title>Abdul Sahur</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #a8d5de;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .nav {
+            display: inline-block;
+            background: #2dd4a8;
+            border: 2px solid black;
+            border-radius: 30px;
+            overflow: hidden;
+        }
+
+        .nav a {
+            padding: 12px 40px;
+            display: inline-block;
+            text-decoration: none;
+            color: black;
+        }
+
+        .nav a:first-child {
+            background: black;
+            color: #2dd4a8;
+        }
+
+        /* LOGO */
+        .logo {
+            position: absolute;
+            right: 60px;
+            top: 10px;
+            width: 70px;
+            height: 70px;
+            border: 2px solid black;
+            border-radius: 50%;
+            background: white;
+            text-align: center;
+            line-height: 70px;
+        }
+
+        .logo img {
+            width: 50px;
+            vertical-align: middle;
+        }
+
+        /* HERO */
+        .hero {
+            background: #2dd4a8;
+            padding: 60px;
+        }
+
+        .text {
+            display: inline-block;
+            width: 45%;
+            vertical-align: middle;
+        }
+
+        .text h1 {
+            font-family: Georgia;
+            font-style: italic;
+            font-size: 40px;
+        }
+
+        .image {
+            display: inline-block;
+            width: 50%;
+            vertical-align: middle;
+        }
+
+        .image img {
+            width: 100%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <div class="nav">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Project</a>
+            <a href="#">Contact</a>
+        </div>
+
+        <div class="logo">
+            <img src="https://cdn-icons-png.flaticon.com/512/3076/3076134.png">
+        </div>
+    </div>
+
+    <div class="hero">
+        <div class="text">
+            <h1>
+                Hello! I'm Abdul<br>
+                Sahur - Chef &<br>
+                Culinary Guide
+            </h1>
+        </div>
+
+        <div class="image">
+            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=800">
+        </div>
+    </div>
+
+</body>
