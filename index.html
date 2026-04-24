@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Abdul Sahur – Chef & Culinary Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@1,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    /* ── RESET & ROOT ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:       #2EE5C9;
+      --teal-dark:  #1ABFAA;
+      --header-bg:  #B0F0E8;
+      --card-bg:    #3DD9C5;
+      --dark-nav:   #1A1A2E;
+      --text-dark:  #0D2B26;
+      --white:      #FFFFFF;
+      --font-head:  'Dancing Script', cursive;
+      --font-body:  'Nunito', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--teal);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER / NAV ─────────────────────────────────────── */
+    header {
+      background: var(--header-bg);
+      padding: 12px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    nav {
+      background: var(--dark-nav);
+      border-radius: 40px;
+      padding: 8px 10px;
+      display: flex;
+      gap: 4px;
+      flex: 1;
+      max-width: 520px;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 22px;
+      border-radius: 30px;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    nav a.active,
+    nav a:hover {
+      background: var(--teal);
+      color: var(--dark-nav);
+    }
+
+    .logo-circle {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      border: 3px solid var(--dark-nav);
+      background: var(--white);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 20px;
+      flex-shrink: 0;
+    }
+
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* ── SECTIONS ─────────────────────────────────────────── */
+    section {
+      min-height: calc(100vh - 90px);
+      display: none;
+      background: var(--teal);
+    }
+
+    section.active { display: block; }
+
+    /* ══════════════════════════════
+       HOME
+    ══════════════════════════════ */
+    #home {
+      display: none;
+      align-items: center;
+      padding: 50px 60px;
+      gap: 40px;
+      min-height: calc(100vh - 90px);
+    }
+
+    #home.active {
+      display: flex;
+    }
+
+    .home-text {
+      flex: 1;
+    }
+
+    .home-text h1 {
+      font-family: var(--font-head);
+      font-size: clamp(32px, 4vw, 52px);
+      font-style: italic;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+
+    .home-img {
+      flex: 1;
+      max-width: 48%;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    }
+
+    .home-img img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ══════════════════════════════
+       ABOUT  (skills + bio + experience)
+    ══════════════════════════════ */
+    #about {
+      padding: 40px 40px 60px;
+    }
+
+    .about-card {
+      background: var(--card-bg);
+      border-radius: 22px;
+      padding: 28px 34px;
+      position: relative;
+      margin-bottom: 30px;
+    }
+
+    .about-card h2 {
+      font-family: var(--font-head);
+      font-size: 26px;
+      font-weight: 700;
+      font-style: italic;
+      margin-bottom: 14px;
+      color: var(--text-dark);
+    }
+
+    .about-card p,
+    .about-card li {
+      font-family: var(--font-head);
+      font-size: 15px;
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--text-dark);
+    }
+
+    .skills-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .skills-list li { margin-bottom: 4px; }
+
+    .about-row {
+      display: flex;
+      gap: 30px;
+      align-items: flex-start;
+    }
+
+    .about-row .about-card {
+      flex: 1;
+      margin-bottom: 0;
+    }
+
+    .about-img {
+      flex: 1;
+      max-width: 47%;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      align-self: stretch;
+    }
+
+    .about-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      min-height: 260px;
+    }
+
+    /* Carousel arrow on about */
+    .arrow-btn {
+      position: absolute;
+      right: -16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      background: var(--dark-nav);
+      border-radius: 50%;
+      border: none;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+      transition: background 0.2s;
+    }
+
+    .arrow-btn:hover { background: var(--teal-dark); }
+
+    /* ══════════════════════════════
+       PROJECT
+    ══════════════════════════════ */
+    #project {
+      padding: 40px 50px 60px;
+    }
+
+    #project h2 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(28px, 4vw, 46px);
+      text-align: center;
+      margin-bottom: 36px;
+      color: var(--text-dark);
+      letter-spacing: 1px;
+    }
+
+    .recipes-slider {
+      position: relative;
+    }
+
+    .recipes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .recipe-card {
+      background: var(--white);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+      transition: transform 0.25s;
+    }
+
+    .recipe-card:hover { transform: translateY(-4px); }
+
+    .recipe-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .recipe-info {
+      padding: 14px 16px 18px;
+    }
+
+    .recipe-info h3 {
+      font-family: var(--font-head);
+      font-size: 22px;
+      font-style: italic;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    .recipe-info p {
+      font-size: 12px;
+      text-align: center;
+      color: #444;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .view-btn {
+      display: block;
+      width: 80%;
+      margin: 0 auto;
+      padding: 9px;
+      background: var(--teal);
+      border: none;
+      border-radius: 30px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-dark);
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .view-btn:hover {
+      background: var(--teal-dark);
+      transform: scale(1.03);
+    }
+
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      background: var(--dark-nav);
+      border-radius: 50%;
+      border: none;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+      transition: background 0.2s;
+    }
+
+    .slider-arrow:hover { background: var(--teal-dark); }
+    .slider-arrow.left  { left: -20px; }
+    .slider-arrow.right { right: -20px; }
+
+    /* ── RECIPE DETAIL (video page) ─ */
+    #recipe-detail {
+      padding: 40px 50px;
+      display: none;
+    }
+
+    #recipe-detail.active { display: block; }
+
+    #recipe-detail h2 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 40px;
+      text-align: center;
+      margin-bottom: 28px;
+      color: var(--text-dark);
+    }
+
+    .video-wrapper {
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      max-width: 680px;
+      margin: 0 auto;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+
+    .video-thumb {
+      width: 100%;
+      display: block;
+      filter: brightness(0.55) saturate(0.8) hue-rotate(120deg);
+      max-height: 360px;
+      object-fit: cover;
+    }
+
+    .play-btn-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -60%);
+      width: 60px;
+      height: 60px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: var(--dark-nav);
+      cursor: pointer;
+    }
+
+    .video-controls {
+      background: rgba(0,0,0,0.75);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .video-controls button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 4px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 2px;
+    }
+
+    .cc-badge {
+      background: white;
+      color: black;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    /* ══════════════════════════════
+       CONTACT
+    ══════════════════════════════ */
+    #contact {
+      padding: 50px 50px;
+    }
+
+    #contact h2 {
+      font-family: var(--font-head);
+      font-size: 32px;
+      font-style: italic;
+      font-weight: 700;
+      margin-bottom: 26px;
+      color: var(--text-dark);
+    }
+
+    .contact-layout {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+    }
+
+    .contact-form-side {
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .contact-field {
+      background: rgba(0,0,0,0.15);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: var(--font-head);
+      font-size: 15px;
+      font-style: italic;
+      color: var(--text-dark);
+      width: 100%;
+      margin-bottom: 14px;
+      border: none;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .social-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--dark-nav);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .social-icon:hover {
+      background: var(--teal-dark);
+      transform: scale(1.1);
+    }
+
+    .contact-chef-img {
+      flex: 1;
+      max-width: 48%;
+      background: var(--card-bg);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .contact-chef-img img {
+      width: 80%;
+      max-width: 280px;
+      display: block;
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────────────── */
+    @media (max-width: 768px) {
+      header { padding: 10px 16px; }
+      nav { max-width: 100%; flex-wrap: wrap; }
+      nav a { font-size: 12px; padding: 6px 14px; }
+
+      #home { flex-direction: column; padding: 30px 20px; }
+      .home-img { max-width: 100%; }
+
+      .about-row { flex-direction: column; }
+      .about-img { max-width: 100%; }
+
+      .recipes-grid { grid-template-columns: 1fr; }
+      #project { padding: 30px 20px; }
+
+      .contact-layout { flex-direction: column; }
+      .contact-chef-img { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ════════════════════════════════════════════════ -->
+<header>
+  <nav id="main-nav">
+    <a href="#" class="nav-link active" data-target="home">Home</a>
+    <a href="#" class="nav-link" data-target="about">About</a>
+    <a href="#" class="nav-link" data-target="project">Project</a>
+    <a href="#" class="nav-link" data-target="contact">Contact</a>
+  </nav>
+  <div class="logo-circle">
+    <!-- Chef SVG logo (inline, matching the circular chef illustration) -->
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="60" height="60">
+      <!-- Chef hat -->
+      <ellipse cx="50" cy="38" rx="22" ry="8" fill="#fff" stroke="#1A1A2E" stroke-width="2"/>
+      <rect x="30" y="35" width="40" height="14" rx="4" fill="#fff" stroke="#1A1A2E" stroke-width="2"/>
+      <ellipse cx="50" cy="26" rx="16" ry="14" fill="#fff" stroke="#1A1A2E" stroke-width="2"/>
+      <!-- Face -->
+      <circle cx="50" cy="58" r="16" fill="#F5D09B" stroke="#1A1A2E" stroke-width="1.5"/>
+      <!-- Eyes -->
+      <circle cx="44" cy="56" r="2" fill="#1A1A2E"/>
+      <circle cx="56" cy="56" r="2" fill="#1A1A2E"/>
+      <!-- Moustache -->
+      <path d="M44 63 Q47 66 50 63 Q53 66 56 63" stroke="#1A1A2E" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- OK hand -->
+      <text x="50" y="88" text-anchor="middle" font-size="18" fill="#1A1A2E">👌</text>
+    </svg>
+  </div>
+</header>
+
+<!-- ══ HOME ══════════════════════════════════════════════════ -->
+<section id="home" class="active">
+  <div class="home-text">
+    <h1>Hello! I'm Abdul<br>Sahur &nbsp;- Chef &amp;<br>Culinary Guide</h1>
+  </div>
+  <div class="home-img">
+    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80"
+         alt="Chef plating food"/>
+  </div>
+</section>
+
+<!-- ══ ABOUT ═════════════════════════════════════════════════ -->
+<section id="about">
+  <!-- Panel 1: Skills + Bio -->
+  <div id="about-panel-1">
+    <div class="about-card" style="position:relative;">
+      <h2>SKILLS:</h2>
+      <ul class="skills-list">
+        <li><strong>Cooking Skills</strong> – The ability to cook different kinds of food and make them taste good.</li>
+        <li><strong>Knife Skills</strong> – Knowing how to cut, slice, and chop ingredients properly and safely.</li>
+        <li><strong>Creativity</strong> – Making new recipes and presenting food in an attractive way.</li>
+        <li><strong>Time Management</strong> – Cooking and preparing food on time, especially in a busy kitchen.</li>
+        <li><strong>Cleanliness and Hygiene</strong> – Keeping the kitchen, tools, and ingredients clean to ensure food safety.</li>
+      </ul>
+
+      <div style="height:24px;"></div>
+
+      <h2>BIO:</h2>
+      <p>A chef is a skilled professional who prepares and cooks food in restaurants, hotels, or other food establishments. They are responsible for creating delicious meals, planning menus, and making sure food is prepared safely and cleanly. A chef uses creativity and cooking knowledge to make dishes that people enjoy. They also work with a kitchen team to prepare and serve food on time. Being a chef requires passion, patience, and strong cooking skills.</p>
+
+      <button class="arrow-btn" id="about-next" title="Next">&#8250;</button>
+    </div>
+  </div>
+
+  <!-- Panel 2: Experience -->
+  <div id="about-panel-2" style="display:none;">
+    <div class="about-row">
+      <div class="about-card" style="position:relative;">
+        <button class="arrow-btn" id="about-prev" style="left:-16px;right:auto;" title="Back">&#8249;</button>
+        <h2>EXPERIENCE:</h2>
+        <p>I have experience preparing and cooking different kinds of dishes in the kitchen. I helped in preparing ingredients such as cutting vegetables, marinating meat, and organizing cooking tools. I also assisted in cooking meals and making sure the food is served on time. During my experience, I learned how to keep the kitchen clean and follow proper food safety. Working in the kitchen also helped me improve my teamwork and time management skills.</p>
+      </div>
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=800&q=80"
+             alt="Chef cooking"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROJECT ════════════════════════════════════════════════ -->
+<section id="project">
+  <div id="project-list">
+    <h2>LET'S COOK TOGETHER</h2>
+    <div class="recipes-slider">
+      <button class="slider-arrow left" id="slide-prev">&#8249;</button>
+      <div class="recipes-grid" id="recipes-grid">
+
+        <div class="recipe-card">
+          <img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=600&q=80" alt="Adobo"/>
+          <div class="recipe-info">
+            <h3>Adobo</h3>
+            <p>Adobo is a famous Filipino dish made with chicken or pork cooked in soy sauce, vinegar, garlic, and spices. It has a savory and slightly sour taste and is usually served with rice.</p>
+            <button class="view-btn" onclick="showRecipe('Adobo','https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=800&q=80')">View</button>
+          </div>
+        </div>
+
+        <div class="recipe-card">
+          <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80" alt="Sinigang"/>
+          <div class="recipe-info">
+            <h3>Sinigang</h3>
+            <p>A sour Filipino soup usually cooked with pork, vegetables, and tamarind. It has a refreshing sour taste and is often served hot with rice.</p>
+            <button class="view-btn" onclick="showRecipe('Sinigang','https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80')">View</button>
+          </div>
+        </div>
+
+        <div class="recipe-card">
+          <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80" alt="Ginataang Saging"/>
+          <div class="recipe-info">
+            <h3>Ginataang Saging</h3>
+            <p>A sweet Filipino dish made with bananas cooked in coconut milk and sugar. It is creamy, sweet, and often eaten as a snack or dessert.</p>
+            <button class="view-btn" onclick="showRecipe('Ginataang Saging','https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&q=80')">View</button>
+          </div>
+        </div>
+
+        <div class="recipe-card">
+          <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80" alt="Kare-Kare"/>
+          <div class="recipe-info">
+            <h3>Kare-Kare</h3>
+            <p>A rich Filipino stew made with oxtail, tripe, and vegetables in a thick peanut sauce. Always served with bagoong (shrimp paste) on the side.</p>
+            <button class="view-btn" onclick="showRecipe('Kare-Kare','https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800&q=80')">View</button>
+          </div>
+        </div>
+
+        <div class="recipe-card">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Lechon"/>
+          <div class="recipe-info">
+            <h3>Lechon</h3>
+            <p>A whole roasted pig that is crispy on the outside and tender inside. Lechon is a centerpiece dish in Filipino celebrations and festivals.</p>
+            <button class="view-btn" onclick="showRecipe('Lechon','https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80')">View</button>
+          </div>
+        </div>
+
+        <div class="recipe-card">
+          <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600&q=80" alt="Halo-Halo"/>
+          <div class="recipe-info">
+            <h3>Halo-Halo</h3>
+            <p>A colorful Filipino dessert with crushed ice, evaporated milk, and a variety of sweet ingredients like beans, jelly, and leche flan on top.</p>
+            <button class="view-btn" onclick="showRecipe('Halo-Halo','https://images.unsplash.com/photo-1563245372-f21724e3856d?w=800&q=80')">View</button>
+          </div>
+        </div>
+
+      </div><!-- /recipes-grid -->
+      <button class="slider-arrow right" id="slide-next">&#8250;</button>
+    </div>
+  </div><!-- /project-list -->
+
+  <!-- Recipe detail / video panel -->
+  <div id="recipe-detail">
+    <h2 id="detail-title">Adobo</h2>
+    <div class="video-wrapper">
+      <img id="detail-thumb" src="" alt="Recipe" class="video-thumb"/>
+      <div class="play-btn-overlay">&#9654;</div>
+      <div class="video-controls">
+        <button>&#9654;</button>
+        <button>&#10074;&#10074;</button>
+        <div class="progress-bar"></div>
+        <span class="cc-badge">CC</span>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:28px;">
+      <button class="view-btn" style="display:inline-block;width:auto;padding:10px 36px;font-size:15px;"
+              onclick="backToProject()">&#8592; Back to Recipes</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ════════════════════════════════════════════════ -->
+<section id="contact">
+  <h2>LET'S TALK ABOUT FOOD</h2>
+  <div class="contact-layout">
+    <div class="contact-form-side">
+      <div class="contact-field">Abdul Sahur</div>
+      <div class="contact-field">abdul@gmail.com</div>
+      <div class="contact-field">09375728351</div>
+      <div class="social-icons">
+        <a href="#" class="social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-icon" title="Telegram"><i class="fab fa-telegram-plane"></i></a>
+      </div>
+    </div>
+    <div class="contact-chef-img">
+      <!-- Chef call illustration (inline SVG matching mockup) -->
+      <svg viewBox="0 0 220 280" xmlns="http://www.w3.org/2000/svg" width="260">
+        <!-- Hat brim -->
+        <ellipse cx="110" cy="85" rx="52" ry="14" fill="#fff" stroke="#1A1A2E" stroke-width="2.5"/>
+        <rect x="62" y="80" width="96" height="28" rx="6" fill="#fff" stroke="#1A1A2E" stroke-width="2.5"/>
+        <!-- Hat top -->
+        <ellipse cx="110" cy="56" rx="40" ry="30" fill="#fff" stroke="#1A1A2E" stroke-width="2.5"/>
+        <!-- Head -->
+        <circle cx="110" cy="130" r="42" fill="#F5CFA0" stroke="#1A1A2E" stroke-width="2"/>
+        <!-- Ears -->
+        <ellipse cx="68" cy="130" rx="8" ry="12" fill="#F5CFA0" stroke="#1A1A2E" stroke-width="1.5"/>
+        <ellipse cx="152" cy="130" rx="8" ry="12" fill="#F5CFA0" stroke="#1A1A2E" stroke-width="1.5"/>
+        <!-- Eyes -->
+        <circle cx="98" cy="124" r="4" fill="#1A1A2E"/>
+        <circle cx="122" cy="124" r="4" fill="#1A1A2E"/>
+        <!-- Nose -->
+        <ellipse cx="110" cy="134" rx="5" ry="7" fill="#E8B87A"/>
+        <!-- Moustache -->
+        <path d="M95 146 Q102 152 110 146 Q118 152 125 146" stroke="#1A1A2E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Smile -->
+        <path d="M96 154 Q110 164 124 154" stroke="#1A1A2E" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Body / jacket -->
+        <path d="M70 170 Q68 200 66 240 L154 240 Q152 200 150 170 Q135 178 110 178 Q85 178 70 170Z" fill="#fff" stroke="#1A1A2E" stroke-width="2"/>
+        <!-- Collar -->
+        <path d="M95 170 L110 195 L125 170" stroke="#1A1A2E" stroke-width="2" fill="none"/>
+        <!-- Phone hand (right) -->
+        <path d="M150 170 Q180 160 185 180 Q190 200 165 210 Q150 216 145 205" stroke="#1A1A2E" stroke-width="2.5" fill="#F5CFA0"/>
+        <rect x="158" y="168" width="22" height="38" rx="5" fill="#1A1A2E"/>
+        <rect x="161" y="172" width="16" height="28" rx="3" fill="#4ECAC0"/>
+        <!-- Buttons on jacket -->
+        <circle cx="110" cy="200" r="3" fill="#1A1A2E"/>
+        <circle cx="110" cy="214" r="3" fill="#1A1A2E"/>
+        <circle cx="110" cy="228" r="3" fill="#1A1A2E"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SCRIPTS ════════════════════════════════════════════════ -->
+<script>
+  /* ── Navigation ──────────────────────────────────────────── */
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('section');
+
+  function showSection(target) {
+    sections.forEach(s => s.classList.remove('active'));
+    navLinks.forEach(l => l.classList.remove('active'));
+
+    const sec = document.getElementById(target);
+    const link = document.querySelector(`.nav-link[data-target="${target}"]`);
+    if (sec)  sec.classList.add('active');
+    if (link) link.classList.add('active');
+
+    // Home flex fix
+    if (target === 'home') sec.style.display = 'flex';
+    else sec.style.display = 'block';
+
+    // Reset about to panel 1 when re-entering
+    if (target === 'about') showAboutPanel(1);
+    // Reset project list when re-entering
+    if (target === 'project') backToProject();
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      showSection(link.dataset.target);
+    });
+  });
+
+  /* ── About Panels ────────────────────────────────────────── */
+  let currentAboutPanel = 1;
+
+  function showAboutPanel(n) {
+    currentAboutPanel = n;
+    document.getElementById('about-panel-1').style.display = n === 1 ? 'block' : 'none';
+    document.getElementById('about-panel-2').style.display = n === 2 ? 'block' : 'none';
+  }
+
+  document.getElementById('about-next').addEventListener('click', () => showAboutPanel(2));
+  document.getElementById('about-prev').addEventListener('click', () => showAboutPanel(1));
+
+  /* ── Recipe Slider ───────────────────────────────────────── */
+  const CARDS_PER_PAGE = 3;
+  let currentPage = 0;
+  const allCards = Array.from(document.querySelectorAll('.recipe-card'));
+  const totalPages = Math.ceil(allCards.length / CARDS_PER_PAGE);
+
+  function renderSlide() {
+    allCards.forEach((c, i) => {
+      const page = Math.floor(i / CARDS_PER_PAGE);
+      c.style.display = page === currentPage ? 'block' : 'none';
+    });
+  }
+
+  document.getElementById('slide-next').addEventListener('click', () => {
+    currentPage = (currentPage + 1) % totalPages;
+    renderSlide();
+  });
+
+  document.getElementById('slide-prev').addEventListener('click', () => {
+    currentPage = (currentPage - 1 + totalPages) % totalPages;
+    renderSlide();
+  });
+
+  renderSlide();
+
+  /* ── Recipe Detail ───────────────────────────────────────── */
+  function showRecipe(name, imgSrc) {
+    document.getElementById('project-list').style.display = 'none';
+    document.getElementById('detail-title').textContent = name;
+    document.getElementById('detail-thumb').src = imgSrc;
+    document.getElementById('recipe-detail').classList.add('active');
+  }
+
+  function backToProject() {
+    document.getElementById('project-list').style.display = 'block';
+    document.getElementById('recipe-detail').classList.remove('active');
+  }
+
+  /* ── Init ────────────────────────────────────────────────── */
+  showSection('home');
+</script>
+</body>
+</html>
